@@ -1,0 +1,21 @@
+[package]
+name = "memsentinel"
+version = "0.1.0"
+edition = "2021"
+authors = ["Shin"]
+description = "Live process memory anomaly scanner — flags RWX and anonymous-executable memory regions, the classic signature of process injection."
+license = "MIT"
+
+[dependencies]
+clap = { version = "=4.4.18", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+
+[lib]
+name = "memsentinel"
+path = "src/lib.rs"
+
+[[bin]]
+name = "memsentinel"
+path = "src/main.rs"
